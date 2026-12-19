@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Business Software · Sistema para tu negocio</title>
 <meta name="claude:search" content="Página web de venta de Business Software, un sistema de inventario, ventas, caja y facturación para pequeños negocios en Perú. Muestra los módulos, los pasos para empezar, tres planes con precios y preguntas frecuentes, con botones para pedir una demo por WhatsApp. Diseño oscuro con acento naranja, estilo landing page de software.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='12' fill='%23f59e0b'/><g transform='translate(-1 -3)'><path d='M12.7 35.5V22.2a3.2 3.2 0 0 1 3.2-3.2H32a3.2 3.2 0 0 1 3.2 3.2v4.7H22.7a3.2 3.2 0 0 0-3.2 3.2v.5a3.2 3.2 0 0 0 3.2 3.2h14' fill='none' stroke='%23111827' stroke-width='3.2'/></g></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -38,8 +39,8 @@ nav{display:flex;gap:26px}nav a{color:#cbd5e1;font-size:15px}nav a:hover{color:v
 @media(max-width:420px){.logo span{display:none}}
 </style>
 <header><div class="wrap">
-<a class="logo" href="#inicio"><i>BS</i><span>Business Software</span></a>
-<nav aria-label="Secciones"><a href="#modulos">Módulos</a><a href="#pasos">Cómo funciona</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a></nav>
+<a class="logo" href="#inicio" aria-label="Business Software, inicio"><i><svg viewBox="9 15.5 30.5 23" width="24" height="18" fill="none" stroke="#111827" stroke-width="3.2" stroke-linejoin="round" aria-hidden="true"><path d="M12.7 35.5V22.2a3.2 3.2 0 0 1 3.2-3.2H32a3.2 3.2 0 0 1 3.2 3.2v4.7H22.7a3.2 3.2 0 0 0-3.2 3.2v.5a3.2 3.2 0 0 0 3.2 3.2h14"/></svg></i><span>Business Software</span></a>
+<nav aria-label="Secciones"><a href="#video">Video</a><a href="#modulos">Módulos</a><a href="#pasos">Cómo funciona</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a></nav>
 <a class="btn pri" href="https://wa.me/51922705705">Pide tu demo gratis</a>
 </div></header>
 
@@ -86,6 +87,16 @@ nav{display:flex;gap:26px}nav a{color:#cbd5e1;font-size:15px}nav a:hover{color:v
 </div>
 <div class="demo">Datos de ejemplo</div>
 </div>
+</div></section>
+
+<style>
+.vid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;align-items:center}
+@media(max-width:900px){.vid{grid-template-columns:minmax(0,1fr)}}
+.vid video{width:100%;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--line);background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+</style>
+<section id="video" style="padding:24px 0 80px"><div class="wrap vid">
+<div><h2>Míralo en 20 segundos</h2><p class="lead" style="margin:0 0 24px">Dashboard, cesta de ventas, boletas y facturas, y usuarios con su rol: así se ve Business Software funcionando.</p><a class="btn pri" href="https://wa.me/51922705705">Quiero mi demo</a></div>
+<video id="demo" src="business-software-demo.mp4" poster="poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Video demo de Business Software"></video>
 </div></section>
 
 <style>
@@ -220,6 +231,8 @@ $('faq').innerHTML=[
 ['¿Puedo usar mi lista de productos actual?','Sí. La cargamos desde tu Excel con códigos de barras, precios y stock.'],
 ['¿Sirve para mi rubro?','Bodegas, minimarkets, ferreterías y distribuidoras. Si tienes otro rubro, lo adaptamos.']
 ].map((f,i)=>'<details'+(i?'':' open')+'><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('');
+const v=$('demo');
+if(v&&!matchMedia('(prefers-reduced-motion: reduce)').matches){new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{});o.disconnect()}})},{threshold:.4}).observe(v)}
 }
 </script>
 </body>
