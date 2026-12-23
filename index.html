@@ -2,258 +2,413 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Business Software · Sistema para tu negocio</title>
-<meta name="claude:search" content="Página web de venta de Business Software, un sistema de inventario, ventas, caja y facturación para pequeños negocios en Perú. Muestra los módulos, los pasos para empezar, tres planes con precios y preguntas frecuentes, con botones para pedir una demo por WhatsApp. Diseño oscuro con acento naranja, estilo landing page de software.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='12' fill='%23f59e0b'/><g transform='translate(-1 -3)'><path d='M12.7 35.5V22.2a3.2 3.2 0 0 1 3.2-3.2H32a3.2 3.2 0 0 1 3.2 3.2v4.7H22.7a3.2 3.2 0 0 0-3.2 3.2v.5a3.2 3.2 0 0 0 3.2 3.2h14' fill='none' stroke='%23111827' stroke-width='3.2'/></g></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Business Software: sistema de inventario, ventas y caja para bodegas, minimarkets, ferreterías y distribuidoras en Perú.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b1120;--bg2:#0f172a;--card:#111a2e;--line:#1e293b;--ink:#e2e8f0;--mute:#94a3b8;--hi:#f8fafc;--acc:#f59e0b;--acc2:#fbbf24;--ok:#34d399}
-*{box-sizing:border-box;min-width:0}
+:root{--pri:#1E3F8F;--pri-ink:#ffffff;--pri-h:#183473;--hl:#0EA5A0;--m1:#5FD3C9;--m2:#FDBA4D;--m3:#FF8A7A;
+--ic1:#3B82F6;--ic2:#F6B51E;--ic3:#FF7A6B;--ic4:#14B8A6;--tile:#1E3F8F;--tile-ink:#ffffff;--soft:#E7F6F5;
+--ink:#1c2433;--txt:#3b4656;--mut:#6b7480;--line:#e6e9ee;--gray:#f3f4f6;--gray2:#eceef1;--pri-d:color-mix(in srgb,var(--pri) 70%,#1c2433);--m2d:color-mix(in srgb,var(--m2) 75%,#0b3b37);
+--ok:#16a34a;--warn:#e58a00;--bad:#e5484d;--blue:#2563eb;--hand:"Caveat","Segoe Print","Comic Sans MS",cursive}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;color:var(--hi);margin:0}
-a{color:var(--acc2);text-decoration:none}
-.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;font-weight:700;font-size:16px}
-.btn.pri{background:var(--acc);color:#111827}.btn.pri:hover{background:var(--acc2)}
-.btn.sec{border:1px solid #475569;color:#f1f5f9}.btn.sec:hover{border-color:#94a3b8}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
-.band{background:var(--bg2);border-block:1px solid var(--line)}
-section{padding:80px 0}
-h2{font-size:clamp(30px,4vw,44px);line-height:1.1;margin-bottom:12px}
-.lead{color:var(--mute);font-size:18px;max-width:640px;margin:0 0 36px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html{overflow-x:clip} body{margin:0;font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:#fff;overflow-x:hidden}
+img,svg{display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{color:var(--ink);margin:0}
+.hand{font-family:var(--hand);font-weight:700;letter-spacing:.2px;line-height:1.02}
+h1.hand{font-size:clamp(50px,6.4vw,86px)}
+h2.hand{font-size:clamp(44px,5.4vw,72px)}
+.c-hl{color:var(--hl)}
+.mk{position:relative;display:inline-block;white-space:nowrap}
+.mk-t{position:relative;z-index:1}
+.mk-u{position:absolute;left:-2%;bottom:-.06em;width:104%;height:.26em;z-index:0}
+.mk-h{position:absolute;left:-4%;bottom:.02em;width:108%;height:.62em;z-index:0;opacity:.9}
+.mk-u path{stroke-dasharray:240;stroke-dashoffset:240;animation:draw 1s .4s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.sc{border-bottom-color:var(--line)}
+.hd{display:flex;align-items:center;gap:24px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;color:var(--ink);font-size:18px}
+.brand svg{width:36px;height:36px}
+nav.main{display:flex;gap:6px;margin:0 auto}
+nav.main a{text-decoration:none;color:#3d4757;font-weight:500;padding:8px 14px;border-radius:8px;font-size:16px}
+nav.main a:hover{color:var(--ink);background:var(--gray)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:10px;font-weight:600;text-decoration:none;font-size:17px;transition:transform .15s,background .15s,box-shadow .15s;border:0;cursor:pointer}
+.btn-p{background:var(--pri);color:var(--pri-ink);box-shadow:0 1px 0 rgba(0,0,0,.06),inset 0 -2px 0 rgba(0,0,0,.12)}
+.btn-p:hover{background:var(--pri-h);transform:translateY(-1px)}
+.btn-g{background:var(--gray);color:var(--pri-d)}
+.btn-g:hover{background:var(--gray2)}
+.btn-sm{min-height:40px;padding:0 18px;font-size:15px}
+.btn-lg{min-height:60px;padding:0 34px;font-size:19px}
+/* hero */
+.hero{text-align:center;padding:64px 0 0;overflow-x:clip}
+.kicker{display:inline-block;font-size:14px;font-weight:600;color:var(--pri-d);background:var(--soft);border-radius:99px;padding:6px 14px;margin-bottom:22px}
+.hero h1{max-width:1120px;margin:0 auto}
+.lead{font-size:clamp(18px,2vw,23px);color:#3d4757;max-width:820px;margin:26px auto 0;line-height:1.55}
+.ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.ticks{display:flex;gap:10px 26px;justify-content:center;flex-wrap:wrap;margin-top:18px;font-size:15px;color:#4a5462}
+.ticks span{display:inline-flex;align-items:center;gap:6px}
+.ticks svg{width:18px;height:18px}
+/* shot */
+.shot-zone{position:relative;margin-top:56px;padding-bottom:30px}
+.shot-zone:before{content:"";position:absolute;left:-30%;right:-30%;top:180px;bottom:0;background:var(--gray);border-radius:50% 50% 0 0/120px 120px 0 0;z-index:-1}
+.shot{position:relative;max-width:1060px;margin:0 auto}
+.spark{position:absolute;width:110px;left:-70px;top:-70px}
+.spark.r{left:auto;right:-60px;top:auto;bottom:40px;transform:rotate(160deg)}
+.app{background:#fff;border-radius:14px;box-shadow:0 20px 60px -20px rgba(28,36,51,.28),0 0 0 1px rgba(28,36,51,.06);overflow:hidden;text-align:left;font-size:13px}
+.app-top{display:flex;align-items:center;gap:18px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.app-brand{display:flex;align-items:center;gap:8px;color:var(--ink)}
+.app-brand svg{width:22px;height:22px}
+.app-nav{display:flex;gap:14px;color:#4a5462} .app-nav i{font-style:normal}
+.pill-ok{margin-left:auto;font-size:12px;font-weight:600;color:#0f7a43;background:#e3f6ea;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.app-body{display:grid;grid-template-columns:190px 1fr}
+.app-side{border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:4px;color:#4a5462;background:#fbfbfc}
+.app-side b{color:var(--ink);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin:0 8px 6px}
+.app-side span{padding:6px 8px;border-radius:6px} .app-side .on{background:var(--soft);color:var(--ink);font-weight:600}
+.app-main{padding:16px;display:flex;flex-direction:column;gap:12px;background:#fff}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.kpis div,.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.kpis small,.card small{display:block;color:var(--mut);font-size:12px}
+.kpis b{font-size:18px;color:var(--ink)}
+.c-pri{color:var(--pri-d)!important}.c-ok{color:var(--ok)!important}.c-warn{color:var(--warn)!important}.c-bad{color:var(--bad)!important}.c-blue{color:var(--blue)!important}
+.charts{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+.chart{width:100%;height:auto;margin-top:6px}
+.legend{display:flex;gap:12px;font-size:12px;color:#4a5462;margin-top:6px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.legend.col{flex-direction:column;gap:6px}
+.donut-w{display:flex;align-items:center;gap:18px;margin-top:8px} .charts>.card:last-child .donut-w{height:calc(100% - 20px);justify-content:center} .charts .donut{width:124px;height:124px}
+.donut{width:104px;height:104px;transform:rotate(-90deg)}
+.donut text{transform:rotate(90deg);transform-origin:21px 21px}
+.wbars{display:flex;align-items:flex-end;gap:10px;height:78px;margin-top:8px} .wb{flex:1;background:#dfe3e8;border-radius:5px 5px 2px 2px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:4px 0;color:#3d4757}
+.row b{color:var(--ink)}
+.pay{margin-top:8px;background:var(--pri);color:var(--pri-ink);text-align:center;font-weight:700;border-radius:8px;padding:7px}
+.ex{text-align:right;font-size:11px;color:var(--mut)}
+.gb{transform-box:fill-box;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes grow{from{transform:scaleY(0)}}
+.line{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1.6s .5s ease-out forwards}
+.play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;border:0;background:#fff;box-shadow:0 10px 30px rgba(28,36,51,.25);cursor:pointer;display:grid;place-items:center;animation:pulse 2.4s infinite}
+.play svg{width:40px;height:40px;margin-left:6px}
+.play:hover{transform:scale(1.06)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pri) 45%,transparent),0 10px 30px rgba(28,36,51,.25)}70%{box-shadow:0 0 0 22px transparent,0 10px 30px rgba(28,36,51,.25)}100%{box-shadow:0 0 0 0 transparent,0 10px 30px rgba(28,36,51,.25)}}
+.vid-wrap{position:absolute;inset:0;background:#000;border-radius:14px;overflow:hidden;display:none}
+.vid-wrap.on{display:block}
+.vid-wrap video{width:100%;height:100%;object-fit:contain;background:#000}
+.vid-cap{text-align:center;margin-top:46px}
+.vid-cap .plus{width:44px;margin:0 auto 14px}
+.vid-cap h2{font-size:clamp(36px,4vw,52px)}
+.vid-cap p{max-width:760px;margin:14px auto 22px;color:#4a5462}
+.arr-down{width:34px;height:96px;margin:28px auto 0}
+/* sections */
+section{padding:70px 0}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.feat.rev .f-txt{order:2}
+.feat h2{margin-bottom:22px}
+.feat p{font-size:19px;color:#3d4757;margin:0 0 14px}
+.feat p strong{color:var(--ink)}
+.f-ill{position:relative;display:grid;place-items:center;min-height:440px}
+.f-ill:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--gray);z-index:-1}
+.f-ill.soft:before{background:var(--soft)}
+.note{display:inline-flex;gap:10px;align-items:flex-start;background:var(--gray);border-radius:10px;padding:12px 16px;font-size:15px;color:#4a5462;margin-top:6px}
+.note svg{width:20px;height:20px;flex:none;margin-top:2px}
+/* phone */
+.phone{width:270px;background:#fff;border-radius:34px;padding:14px 14px 18px;box-shadow:0 0 0 8px #1c2433,0 30px 60px -20px rgba(28,36,51,.45);font-size:13px;position:relative}
+.ph-notch{width:90px;height:16px;background:#1c2433;border-radius:0 0 12px 12px;margin:-14px auto 10px}
+.ph-head{display:flex;align-items:center;gap:8px;color:var(--ink);margin-bottom:10px}
+.ph-cam{position:relative;height:120px;border-radius:14px;background:#20262f;display:grid;place-items:center;overflow:hidden}
+.code{display:flex;gap:3px;height:60px;align-items:stretch;background:#fff;padding:8px 12px;border-radius:6px}
+.code i{display:block;width:3px;background:#1c2433}.code i:nth-child(3n){width:6px}.code i:nth-child(4n){width:2px}
+.laser{position:absolute;left:14%;right:14%;height:3px;background:var(--m3);box-shadow:0 0 12px var(--m3);border-radius:2px;animation:scan 2.2s ease-in-out infinite}
+@keyframes scan{0%,100%{top:24%}50%{top:72%}}
+.beep{position:absolute;right:10px;top:10px;background:#16a34a;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;animation:beep 2.2s infinite}
+@keyframes beep{0%,40%{opacity:0;transform:scale(.8)}50%,85%{opacity:1;transform:none}100%{opacity:0}}
+.ph-item{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px}
+.ph-item b{color:var(--ink);display:block} .ph-item small{color:var(--mut)}
+.cnt{position:relative;width:46px;height:34px;overflow:hidden;font-size:24px;font-weight:700;color:var(--pri-d);text-align:right}
+.cnt span{position:absolute;right:0;animation:cnt 2.2s infinite} .cnt .n2{animation-name:cnt2}
+@keyframes cnt{0%,45%{top:0}55%,100%{top:-36px}}
+@keyframes cnt2{0%,45%{top:36px}55%,100%{top:0}}
+.ph-list{margin-top:10px;padding:0 4px}
+.ph-btn{margin-top:12px;background:var(--pri);color:var(--pri-ink);text-align:center;font-weight:700;border-radius:12px;padding:11px}
+/* float card */
+.float-card{width:min(380px,100%);background:#fff;border-radius:16px;padding:18px;box-shadow:0 24px 50px -18px rgba(28,36,51,.3),0 0 0 1px rgba(28,36,51,.05);font-size:14px}
+.fc-h{display:flex;align-items:center;gap:8px;margin-bottom:12px;color:var(--ink)}
+.tag-w{margin-left:auto;font-size:12px;font-weight:600;color:#9a5b00;background:#fff1d6;border-radius:99px;padding:3px 10px}
+.lt{display:grid;grid-template-columns:1.2fr 1fr auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.lt-n b{display:block;color:var(--ink);font-size:14px} .lt-n small{color:var(--mut);font-size:12px}
+.bar{height:8px;background:#eef0f3;border-radius:99px;overflow:hidden}
+.gw{display:block;height:100%;width:var(--w);border-radius:99px;animation:gw 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes gw{from{width:0}}
+.lt-d{font-size:13px;min-width:56px;text-align:right}
+.alert{margin-top:12px;background:var(--soft);border-radius:10px;padding:10px 12px;color:var(--ink);font-size:13px;animation:nudge 3s infinite}
+@keyframes nudge{0%,80%,100%{transform:none}85%{transform:translateX(-3px)}90%{transform:translateX(3px)}95%{transform:translateX(-2px)}}
+.cj{display:flex;gap:18px;align-items:center}
+.donut-w.big .donut{width:140px;height:140px}
+.cj-l{flex:1} .cj-l i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.cj-l .tot{border-top:1px dashed var(--line);margin-top:6px;padding-top:8px;font-size:13px}
+.seg{animation:seg 1.4s ease-out both}
+@keyframes seg{from{stroke-dasharray:0 100}}
+.bub{position:absolute;font-family:var(--hand);font-weight:700;font-size:26px;color:var(--ink);display:flex;align-items:center;gap:6px}
+.bub .curl{width:70px;color:var(--mut)} .bub{flex-direction:column;align-items:flex-start;line-height:1} .bub .flip{margin-left:40px;transform:rotate(180deg) scaleY(-1)}
+/* modules */
+.center{text-align:center}
+.sub{font-size:20px;color:#4a5462;margin:16px auto 0;max-width:720px}
+.mods{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
+.mod{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 20px;transition:transform .2s,box-shadow .2s}
+.mod:hover{transform:translateY(-4px);box-shadow:0 16px 30px -18px rgba(28,36,51,.35)}
+.mod .ico{width:56px;height:56px;margin-bottom:14px}
+.mod h3{font-family:var(--hand);font-size:30px;font-weight:700;line-height:1.05;margin-bottom:8px}
+.mod p{margin:0;font-size:15px;color:#4a5462}
+/* steps */
+.panel{background:var(--gray);border-radius:12px;padding:46px 30px;margin-top:40px;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:start;gap:10px}
+.step{text-align:center;padding:0 10px}
+.step .ico{width:70px;height:70px;margin:0 auto 10px}
+.step .num{font-size:13px;font-weight:700;color:var(--pri-d);letter-spacing:.08em;text-transform:uppercase}
+.step h3{font-family:var(--hand);font-size:34px;line-height:1.05;margin:4px 0 8px}
+.step p{margin:0;font-size:15px;color:#4a5462}
+.dash{width:110px;margin-top:40px}
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:76px;align-items:stretch}
+.plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 26px;display:flex;flex-direction:column}
+.plan.top{border:2px solid var(--pri);box-shadow:0 24px 50px -24px rgba(28,36,51,.35)}
+.plan h3{font-family:var(--hand);font-size:42px;line-height:1}
+.plan .tg{display:inline-block;font-size:13px;font-weight:600;color:var(--pri-d);background:var(--soft);border-radius:99px;padding:3px 12px;margin-top:10px;align-self:flex-start}
+.price{font-size:34px;font-weight:700;color:var(--ink);margin-top:16px;line-height:1.1}
+.price small{font-size:16px;font-weight:500;color:var(--mut)}
+.plus-l{font-size:15px;color:#4a5462;margin-top:6px}
+.plan ul{list-style:none;padding:0;margin:20px 0 26px;display:flex;flex-direction:column;gap:10px;font-size:15.5px}
+.plan li{display:flex;gap:10px} .plan li svg{width:20px;height:20px;flex:none;margin-top:2px}
+.plan .btn{margin-top:auto}
+.plan-note{position:absolute;top:-58px;right:-6px;font-family:var(--hand);font-weight:700;font-size:28px;color:var(--hl);display:flex;align-items:flex-end;gap:2px;transform:rotate(-4deg)}
+.plan-note .curl{width:54px;color:var(--hl);transform:scaleX(-1) rotate(-20deg)}
+/* faq */
+.faq{max-width:840px;margin:40px auto 0}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 4px;font-weight:600;font-size:19px;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+.pm{position:relative;width:30px;height:30px;border-radius:50%;background:var(--gray);flex:none}
+.pm:before,.pm:after{content:"";position:absolute;left:9px;right:9px;top:14px;height:2.4px;border-radius:2px;background:var(--pri-d);transition:transform .2s}
+.pm:after{transform:rotate(90deg)} details[open] .pm:after{transform:rotate(0)}
+details p{margin:0 4px 18px;color:#4a5462;font-size:17px}
+/* final */
+.final{text-align:center;position:relative;padding:90px 0 100px}
+.final .spark{position:static;margin:0 auto 6px;width:96px}
+.final p{font-size:20px;color:#4a5462;margin:18px 0 30px}
+.final small{display:block;margin-top:14px;color:var(--mut);font-size:14px}
+footer{background:#1f2530;color:#c3c9d2;padding:46px 0 34px;font-size:15px}
+.ft{display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between;align-items:flex-start}
+.ft .brand{color:#fff}
+.ft nav{display:flex;flex-direction:column;gap:8px}
+.ft a{color:#c3c9d2;text-decoration:none} .ft a:hover{color:#fff}
+.ft h4{color:#fff;margin:0 0 10px;font-size:15px}
+.sign{border-top:1px solid #333b48;margin-top:34px;padding-top:20px;color:#8f98a5;font-size:14px;text-align:center}
+.wa-fab{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.2);z-index:40}
+.wa-fab svg{width:30px;height:30px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (max-width:980px){
+ nav.main{display:none} .hd .btn{margin-left:auto}
+ .feat{grid-template-columns:1fr;gap:20px} .feat.rev .f-txt{order:0}
+ .f-ill{min-height:380px} .f-ill:before{width:330px;height:330px}
+ .mods{grid-template-columns:repeat(2,1fr)}
+ .panel{grid-template-columns:1fr;gap:28px} .dash{transform:rotate(90deg);margin:0 auto;width:80px}
+ .plans{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}
+ .plan.top{margin-top:40px}
+ .app-body{grid-template-columns:1fr} .app-side,.app-nav{display:none}
+ .kpis{grid-template-columns:repeat(3,1fr)}
+ .spark{width:70px;left:-10px;top:-60px} .spark.r{display:none}
+ .bub{display:none}
+}
+@media (max-width:560px){
+ body{font-size:16px} .wrap{padding:0 18px}
+ .hd{height:60px;gap:10px} .brand{font-size:16px;white-space:nowrap} .brand svg{width:32px;height:32px} .hd .btn{padding:0 12px;font-size:13.5px;min-height:38px;white-space:nowrap}
+ .hero{padding-top:36px} .ctas .btn{width:100%}
+ .charts{grid-template-columns:1fr} .kpis{grid-template-columns:repeat(2,1fr)} .kpis b{font-size:16px} .kpis small{font-size:11px}
+ .app{font-size:12px} .wk{display:none}
+ .play{width:76px;height:76px;margin:-38px 0 0 -38px}
+ .mods{grid-template-columns:1fr}
+ .shot-zone:before{top:90px}
+ section{padding:54px 0} .feat p{font-size:17px}
+ .phone{width:250px} .f-ill{min-height:340px} .f-ill:before{width:280px;height:280px}
+ .cj{flex-direction:column;align-items:stretch} .donut-w.big{justify-content:center}
+ summary{font-size:17px} .plan-note{top:-50px;font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important} .rv{opacity:1;transform:none} .mk-u path,.line{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
-
-<style>
-header{position:sticky;top:0;z-index:9;background:rgba(11,17,32,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
-.logo{display:flex;align-items:center;gap:10px;color:var(--hi);font:700 18px 'Space Grotesk',sans-serif}
-.logo i{width:38px;height:38px;border-radius:10px;background:var(--acc);color:#111827;display:grid;place-items:center;font-style:normal;font-weight:800}
-nav{display:flex;gap:26px}nav a{color:#cbd5e1;font-size:15px}nav a:hover{color:var(--hi)}
-@media(max-width:860px){nav{display:none}header .btn{padding:10px 14px;font-size:14px;white-space:nowrap}}
-@media(max-width:420px){.logo span{display:none}}
-</style>
-<header><div class="wrap">
-<a class="logo" href="#inicio" aria-label="Business Software, inicio"><i><svg viewBox="9 15.5 30.5 23" width="24" height="18" fill="none" stroke="#111827" stroke-width="3.2" stroke-linejoin="round" aria-hidden="true"><path d="M12.7 35.5V22.2a3.2 3.2 0 0 1 3.2-3.2H32a3.2 3.2 0 0 1 3.2 3.2v4.7H22.7a3.2 3.2 0 0 0-3.2 3.2v.5a3.2 3.2 0 0 0 3.2 3.2h14"/></svg></i><span>Business Software</span></a>
-<nav aria-label="Secciones"><a href="#video">Video</a><a href="#modulos">Módulos</a><a href="#pasos">Cómo funciona</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a></nav>
-<a class="btn pri" href="https://wa.me/51922705705">Pide tu demo gratis</a>
+<header id="top"><div class="wrap hd">
+ <a class="brand" href="#inicio" aria-label="Business Software, inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="var(--tile)"/><path d="M11 13 H24 a6 6 0 0 1 0 12 H15 M11 13 V29 M19 25 L28 31" stroke="var(--tile-ink)" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Business Software</span></a>
+ <nav class="main" aria-label="Secciones"><a href="#video">Video</a><a href="#modulos">Módulos</a><a href="#pasos">Cómo funciona</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a></nav>
+ <a class="btn btn-p btn-sm" href="https://wa.me/51922705705" target="_blank" rel="noopener">Pide tu demo gratis</a>
 </div></header>
 
-<style>
-.hero{padding:64px 0 72px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
-@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.pill{display:inline-block;border:1px solid #334155;color:var(--acc2);font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
-.hero h1{font-size:clamp(38px,5.4vw,62px);line-height:1.04;margin:18px 0}
-.hero p{font-size:19px;color:var(--mute);margin:0 0 28px;max-width:560px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.checks{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:28px;color:#cbd5e1;font-size:14px}
-.checks span{display:flex;gap:8px;align-items:center}
-.mock{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.mock .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-weight:700;color:var(--hi);font-size:15px}
-.tag{font-size:12px;color:var(--ok);border:1px solid #065f46;padding:3px 10px;border-radius:999px;font-weight:500}
-.k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.k3 div,.box{background:var(--bg);border-radius:12px;padding:12px}
-.k3 small,.box small{display:block;font-size:12px;color:var(--mute)}
-.k3 b{font-size:clamp(15px,2vw,21px);color:var(--hi);white-space:nowrap}
-.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:10px}
-.bars i{flex:1;background:#334155;border-radius:6px 6px 0 0}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px;font-size:13px}
-.ln{display:flex;justify-content:space-between;gap:8px}.ln b{white-space:nowrap}
-@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
-.k3.sm{margin-top:10px}.k3.sm b{font-size:clamp(13px,1.6vw,16px)}
-.mini{display:block;width:100%;height:auto;margin-top:8px}
-.lg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--mute);margin-top:6px}
-.lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle}
-.pie{display:flex;align-items:center;gap:12px}.pie svg{width:74px;height:74px;flex:none}
-.pie .lg{flex-direction:column;margin:0}
-.pay{margin-top:8px;background:var(--acc);color:#111827;text-align:center;border-radius:8px;padding:6px;font-weight:700}
-.demo{font-size:12px;color:#64748b;margin-top:8px;text-align:right}
-</style>
-<section class="hero" id="inicio"><div class="wrap">
-<div>
-<span class="pill">Hecho en Perú para pequeños empresarios</span>
-<h1>Controla tu inventario, tus ventas y tu caja desde el celular.</h1>
-<p>Business Software es el sistema para bodegas, minimarkets, ferreterías y distribuidoras que quieren dejar el cuaderno y el Excel suelto. Escaneas, vendes, cuadras caja y sabes qué se vence, todo en un solo lugar.</p>
-<div class="cta"><a class="btn pri" href="https://wa.me/51922705705">Quiero mi demo por WhatsApp</a><a class="btn sec" href="#modulos">Ver qué incluye</a></div>
-<div class="checks" id="checks"></div>
+<main id="inicio">
+<div class="hero"><div class="wrap">
+ <span class="kicker">Hecho en Perú para pequeños empresarios</span>
+ <h1 class="hand">Controla tu inventario, tus ventas y tu caja desde el <span class="c-hl">celular.</span></h1>
+ <p class="lead">Business Software es el sistema para bodegas, minimarkets, ferreterías y distribuidoras que quieren dejar el cuaderno y el Excel suelto. Escaneas, vendes, cuadras caja y sabes qué se vence, todo en un solo lugar.</p>
+ <div class="ctas"><a class="btn btn-p btn-lg" href="https://wa.me/51922705705" target="_blank" rel="noopener">Quiero mi demo por WhatsApp</a><a class="btn btn-g btn-lg" href="#modulos">Ver qué incluye</a></div>
+ <div class="ticks"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" stroke="var(--m2d)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Sin instalar programas</span><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" stroke="var(--m2d)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Funciona en PC y celular</span><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" stroke="var(--m2d)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Respaldo diario de tus datos</span></div>
+
+ <div class="shot-zone" id="video">
+  <div class="shot"><svg class="spark" viewBox="0 0 120 90" aria-hidden="true"><g stroke="var(--m3)" stroke-width="7" stroke-linecap="round" fill="none"><path d="M58 10 L66 36"/><path d="M98 18 L84 40"/><path d="M14 74 L44 70"/><path d="M22 30 L46 52"/></g></svg><svg class="spark r" viewBox="0 0 120 90" aria-hidden="true"><g stroke="var(--m3)" stroke-width="7" stroke-linecap="round" fill="none"><path d="M58 10 L66 36"/><path d="M98 18 L84 40"/><path d="M14 74 L44 70"/><path d="M22 30 L46 52"/></g></svg>
+   
+<div class="app" role="img" aria-label="Vista de ejemplo del panel de Business Software con ventas, cesta y vencimientos">
+ <div class="app-top"><span class="app-brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="var(--tile)"/><path d="M11 13 H24 a6 6 0 0 1 0 12 H15 M11 13 V29 M19 25 L28 31" stroke="var(--tile-ink)" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Business Software</b></span>
+  <span class="app-nav"><i>Dashboard</i><i>Productos</i><i>Ventas</i><i>Caja</i><i>Inventarios</i></span>
+  <span class="pill-ok">Sincronizado</span></div>
+ <div class="app-body">
+  <aside class="app-side"><b>Dashboard de hoy</b><span class="on">Resumen</span><span>Vencimientos</span><span>Cesta de venta</span><span>Notas de venta</span><span>Caja y arqueo</span><span>Inventarios</span></aside>
+  <div class="app-main">
+   <div class="kpis">
+    <div><small>Ventas</small><b class="c-pri">S/ 1,248.50</b></div><div><small>Productos</small><b>280</b></div><div><small>Por vencer</small><b class="c-warn">25</b></div>
+    <div><small>Pérdidas</small><b class="c-ok">S/ 0</b></div><div><small>Valor del stock</small><b class="c-blue">S/ 146,224</b></div><div><small>Plata parada</small><b class="c-bad">S/ 39,602</b></div>
+   </div>
+   <div class="charts">
+    <div class="card"><small>Ventas vs. pérdidas por mes</small>
+     <svg viewBox="0 0 230 110" class="chart"><g stroke="#eceff2"><path d="M10 30H225M10 60H225M10 100H225"/></g><rect class="gb" style="--d:0.0s" x="22" y="72" width="16" height="28" rx="3" fill="var(--ic1)"/><rect class="gb" style="--d:0.08s" x="40" y="90" width="9" height="10" rx="2" fill="var(--ic3)"/><rect class="gb" style="--d:0.15s" x="74" y="60" width="16" height="40" rx="3" fill="var(--ic1)"/><rect class="gb" style="--d:0.22999999999999998s" x="92" y="94" width="9" height="6" rx="2" fill="var(--ic3)"/><rect class="gb" style="--d:0.3s" x="126" y="48" width="16" height="52" rx="3" fill="var(--ic1)"/><rect class="gb" style="--d:0.38s" x="144" y="97" width="9" height="3" rx="2" fill="var(--ic3)"/><rect class="gb" style="--d:0.44999999999999996s" x="178" y="34" width="16" height="66" rx="3" fill="var(--ic1)"/><rect class="gb" style="--d:0.5299999999999999s" x="196" y="98" width="9" height="2" rx="2" fill="var(--ic3)"/>
+      <path class="line" d="M28 84 C 70 76, 110 70, 140 60 S 200 40, 222 34" stroke="var(--pri)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+     <div class="legend"><span><i style="background:var(--ic1)"></i>Ventas</span><span><i style="background:var(--ic3)"></i>Pérdidas</span><span><i style="background:var(--pri)"></i>Neto</span></div></div>
+    <div class="card"><small>Cómo te pagan</small>
+     <div class="donut-w"><svg viewBox="0 0 42 42" class="donut"><circle r="15.9" cx="21" cy="21" fill="none" stroke="#eef0f3" stroke-width="7"/>
+      <circle class="seg" r="15.9" cx="21" cy="21" fill="none" stroke="var(--ic1)" stroke-width="7" stroke-dasharray="60 40" stroke-dashoffset="25"/>
+      <circle class="seg" r="15.9" cx="21" cy="21" fill="none" stroke="var(--ic2)" stroke-width="7" stroke-dasharray="25 75" stroke-dashoffset="65"/>
+      <circle class="seg" r="15.9" cx="21" cy="21" fill="none" stroke="var(--ic4)" stroke-width="7" stroke-dasharray="15 85" stroke-dashoffset="40"/></svg>
+      <div class="legend col"><span><i style="background:var(--ic1)"></i>Yape 60%</span><span><i style="background:var(--ic2)"></i>Efectivo 25%</span><span><i style="background:var(--ic4)"></i>Plin 15%</span></div></div></div>
+   </div>
+   <div class="card wk"><small>Ventas de la semana</small><div class="wbars"><i class="wb" style="height:34%;"></i><i class="wb" style="height:46%;"></i><i class="wb" style="height:38%;"></i><i class="wb" style="height:58%;"></i><i class="wb" style="height:50%;"></i><i class="wb" style="height:78%;background:var(--pri)"></i><i class="wb" style="height:44%;"></i></div></div>
+   <div class="charts">
+    <div class="card"><small>Cesta de venta</small><div class="row"><span>Agua 20L × 2</span><b>S/ 18.80</b></div><div class="row"><span>Gaseosa × 3</span><b>S/ 1.47</b></div><div class="pay">Cobrar S/ 20.27</div></div>
+    <div class="card"><small>Vida útil</small><div class="row"><span>Lote 0425</span><b class="c-bad">3 días</b></div><div class="row"><span>Lote 0612</span><b class="c-warn">18 días</b></div><div class="row"><span>Lote 0907</span><b class="c-ok">OK</b></div></div>
+   </div>
+   <div class="ex">Datos de ejemplo</div>
+  </div>
+ </div>
 </div>
-<div class="mock" role="img" aria-label="Vista de ejemplo del panel de Business Software con ventas, cesta y vencimientos">
-<div class="top">Dashboard de hoy <span class="tag">Sincronizado</span></div>
-<div class="k3"><div><small>Ventas</small><b style="color:var(--acc2)">S/ 1,248.50</b></div><div><small>Productos</small><b>280</b></div><div><small>Por vencer</small><b style="color:#fb923c">25</b></div></div>
-<div class="k3 sm"><div><small>Pérdidas</small><b style="color:var(--ok)">S/ 0</b></div><div><small>Valor del stock</small><b style="color:#60a5fa">S/ 146,224</b></div><div><small>Plata parada</small><b style="color:#f87171">S/ 39,602</b></div></div>
-<div class="two">
-<div class="box"><small>Ventas vs. pérdidas por mes</small>
-<svg class="mini" viewBox="0 0 160 70" aria-hidden="true"><g stroke="#1e293b"><line x1="0" y1="20" x2="160" y2="20"/><line x1="0" y1="40" x2="160" y2="40"/><line x1="0" y1="60" x2="160" y2="60"/></g>
-<rect x="14" y="34" width="9" height="26" rx="2" fill="#3b82f6"/><rect x="25" y="50" width="9" height="10" rx="2" fill="#ef4444"/>
-<rect x="54" y="28" width="9" height="32" rx="2" fill="#3b82f6"/><rect x="65" y="54" width="9" height="6" rx="2" fill="#ef4444"/>
-<rect x="94" y="20" width="9" height="40" rx="2" fill="#3b82f6"/><rect x="105" y="56" width="9" height="4" rx="2" fill="#ef4444"/>
-<rect x="134" y="10" width="9" height="50" rx="2" fill="#3b82f6"/><rect x="145" y="57" width="9" height="3" rx="2" fill="#ef4444"/>
-<path d="M24 44 C 50 40, 60 34, 69 32 S 100 24, 109 22 S 140 12, 149 10" fill="none" stroke="#f59e0b" stroke-width="2"/></svg>
-<div class="lg"><span><i style="background:#3b82f6"></i>Ventas</span><span><i style="background:#ef4444"></i>Pérdidas</span><span><i style="background:#f59e0b"></i>Neto</span></div></div>
-<div class="box"><small>Cómo te pagan</small><div class="pie" style="margin-top:8px">
-<svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#a855f7" stroke-width="7" stroke-dasharray="60 40" stroke-dashoffset="25"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#22d3ee" stroke-width="7" stroke-dasharray="15 85" stroke-dashoffset="-35"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#f59e0b" stroke-width="7" stroke-dasharray="25 75" stroke-dashoffset="-50"/></svg>
-<div class="lg"><span><i style="background:#a855f7"></i>Yape 60%</span><span><i style="background:#f59e0b"></i>Efectivo 25%</span><span><i style="background:#22d3ee"></i>Plin 15%</span></div></div></div>
-</div>
-<div class="box" style="margin-top:10px"><small>Ventas de la semana</small><div class="bars" id="bars" style="height:64px"></div></div>
-<div class="two">
-<div class="box"><small>Cesta de venta</small><div class="ln"><span>Agua 20L × 2</span><b>S/ 18.80</b></div><div class="ln"><span>Gaseosa × 3</span><b>S/ 1.47</b></div><div class="pay">Cobrar S/ 20.27</div></div>
-<div class="box"><small>Vida útil</small><div class="ln"><span>Lote 0425</span><b style="color:#f87171">3 días</b></div><div class="ln"><span>Lote 0612</span><b style="color:#fb923c">18 días</b></div><div class="ln"><span>Lote 0907</span><b style="color:var(--ok)">OK</b></div></div>
-</div>
-<div class="demo">Datos de ejemplo</div>
-</div>
+   <button class="play" type="button" aria-label="Reproducir el video demo de 35 segundos"><svg viewBox="0 0 40 40"><path d="M8 5 L34 20 L8 35 Z" fill="var(--m3)" stroke="#1c2433" stroke-width="3" stroke-linejoin="round"/></svg></button>
+   <div class="vid-wrap"><video src="business-software-demo.mp4?v=3" controls playsinline preload="none" aria-label="Video demo de Business Software"></video></div>
+  </div>
+  <div class="vid-cap"><svg class="plus" viewBox="0 0 50 50" aria-hidden="true"><g stroke="#aab1ba" stroke-width="4" stroke-linecap="round"><path d="M25 5 C 24 20, 26 32, 24 46"/><path d="M4 26 C 18 24, 32 25, 46 24"/></g></svg>
+   <h2 class="hand">Míralo en 35 segundos</h2>
+   <p>Dashboard, productos, vencimientos, cesta de ventas, notas de venta, caja y arqueo, e inventarios. Y en el celular: escáner para inventarios, escáner para vender, stock de productos, errores de inventario y gráficos.</p>
+   <a class="btn btn-p" href="https://wa.me/51922705705" target="_blank" rel="noopener">Quiero mi demo</a>
+  </div>
+ </div>
+</div></div>
+<svg class="arr-down" viewBox="0 0 40 110" aria-hidden="true"><g stroke="#cfd4da" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4 C 26 40, 24 70, 18 100"/><path d="M6 84 L18 101 L30 86"/></g></svg>
+
+<section><div class="wrap feat">
+ <div class="f-txt rv"><h2 class="hand">¿No sabes cuánto <span class="mk"><svg class="mk-u" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 45 4, 120 3, 197 7" stroke="var(--m1)" stroke-width="7" fill="none" stroke-linecap="round"/></svg><span class="mk-t">stock</span></span> tienes?</h2>
+  <p><strong>Cada entrada y cada venta mueve el stock al instante,</strong> con historial de quién hizo qué.</p>
+  <p>Tu equipo cuenta escaneando códigos desde una app en el celular, con reconteo.</p>
+  <div class="note"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" stroke="var(--m2d)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Funciona en PC y celular, sin instalar programas.</span></div></div>
+ <div class="f-ill rv">
+<div class="phone" aria-hidden="true">
+ <div class="ph-notch"></div>
+ <div class="ph-head"><b>Conteo · Pasillo 3</b><span class="pill-ok">En línea</span></div>
+ <div class="ph-cam"><div class="code"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="laser"></div><span class="beep">✓ Leído</span></div>
+ <div class="ph-item"><div><b>Arroz Costeño 5 kg</b><small>775 0123 4567 8</small></div><div class="cnt"><span class="n1">47</span><span class="n2">48</span></div></div>
+ <div class="ph-list"><div class="row"><span>Aceite Primor 1 L</span><b>36</b></div><div class="row"><span>Azúcar rubia 1 kg</span><b class="c-warn">Reconteo</b></div><div class="row"><span>Leche Gloria lata</span><b>120</b></div></div>
+ <div class="ph-btn">Guardar conteo</div>
+</div><div class="bub" style="left:0;top:34%"><svg class="curl flip" viewBox="0 0 90 70" aria-hidden="true"><g stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M84 8 C 60 4, 40 18, 48 34 C 54 46, 30 54, 12 56"/><path d="M22 46 L10 57 L25 64"/></g></svg><span>¡Escanea<br>y listo!</span></div></div>
 </div></section>
 
-<style>
-.vid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;align-items:center}
-@media(max-width:900px){.vid{grid-template-columns:minmax(0,1fr)}}
-.vid video{width:100%;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--line);background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-</style>
-<section id="video" style="padding:24px 0 80px"><div class="wrap vid">
-<div><h2>Míralo en 35 segundos</h2><p class="lead" style="margin:0 0 24px">Dashboard, productos, vencimientos, cesta de ventas, boletas y facturas, caja y arqueo, e inventarios. Y en el celular: escáner para inventarios, escáner para vender, stock de productos, errores de inventario y gráficos.</p><a class="btn pri" href="https://wa.me/51922705705">Quiero mi demo</a></div>
-<video id="demo" src="business-software-demo.mp4?v=3" poster="poster.jpg?v=3" controls muted loop playsinline preload="metadata" aria-label="Video demo de Business Software"></video>
+<section style="padding-top:20px"><div class="wrap feat rev">
+ <div class="f-txt rv"><h2 class="hand">¿Se te <span class="mk"><svg class="mk-u" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 45 4, 120 3, 197 7" stroke="var(--m3)" stroke-width="7" fill="none" stroke-linecap="round"/></svg><span class="mk-t">vencen</span></span> productos?</h2>
+  <p><strong>Controla lotes y fechas.</strong> El sistema te avisa lo que vence primero para venderlo antes.</p>
+  <p>Stock por producto, lotes, fechas de vencimiento y alertas de stock mínimo.</p></div>
+ <div class="f-ill soft rv"><div class="float-card" aria-hidden="true"><div class="fc-h"><b>Vida útil</b><span class="tag-w">Vence primero</span></div><div class="lt"><div class="lt-n"><b>Yogurt fresa 1 L</b><small>Lote 0425</small></div><div class="bar"><i class="gw" style="--w:14%;background:var(--ic3)"></i></div><b class="lt-d" style="color:var(--ic3)">3 días</b></div><div class="lt"><div class="lt-n"><b>Pan de molde</b><small>Lote 0518</small></div><div class="bar"><i class="gw" style="--w:38%;background:var(--ic2)"></i></div><b class="lt-d" style="color:var(--ic2)">9 días</b></div><div class="lt"><div class="lt-n"><b>Queso fresco</b><small>Lote 0612</small></div><div class="bar"><i class="gw" style="--w:62%;background:var(--ic2)"></i></div><b class="lt-d" style="color:var(--ic2)">18 días</b></div><div class="lt"><div class="lt-n"><b>Galletas soda</b><small>Lote 0907</small></div><div class="bar"><i class="gw" style="--w:92%;background:var(--ic4)"></i></div><b class="lt-d" style="color:var(--ic4)">OK</b></div>
+<div class="alert"><span>🔔</span> Yogurt fresa vence en 3 días. Véndelo primero.</div></div></div>
 </div></section>
 
-<style>
-.pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px}
-.pains h3{font-size:20px;margin-bottom:6px}.pains p{margin:0;color:var(--mute)}
-</style>
-<section class="band" style="padding:56px 0"><div class="wrap pains" id="pains"></div></section>
-
-<style>
-.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.mod{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-.mod svg{width:44px;height:44px;padding:10px;border-radius:12px;background:#1f2937;color:var(--acc2)}
-.mod h3{font-size:19px;margin:14px 0 6px}.mod p{margin:0;color:var(--mute);font-size:15px}
-</style>
-<section id="modulos"><div class="wrap">
-<h2>Todo lo que tu negocio necesita</h2>
-<p class="lead">Un solo sistema, con los módulos que ya usan negocios reales en el día a día.</p>
-<div class="grid4" id="mods"></div>
+<section style="padding-top:20px"><div class="wrap feat">
+ <div class="f-txt rv"><h2 class="hand">¿La caja no <span class="mk"><svg class="mk-h" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 22 C 50 16, 140 14, 196 19 L 195 34 C 130 30, 60 33, 6 36 Z" fill="var(--m2)"/></svg><span class="mk-t">cuadra</span></span>?</h2>
+  <p><strong>Apertura, ventas por Yape, Plin, efectivo o tarjeta</strong> y arqueo al cierre del día.</p>
+  <p>Efectivo, Yape, Plin, tarjeta, transferencia y crédito, con cierre del día.</p></div>
+ <div class="f-ill rv"><div class="float-card" aria-hidden="true"><div class="fc-h"><b>Arqueo de caja</b><span class="pill-ok">Cuadra</span></div>
+<div class="cj"><div class="donut-w big"><svg viewBox="0 0 42 42" class="donut"><circle r="15.9" cx="21" cy="21" fill="none" stroke="#eef0f3" stroke-width="6"/>
+<circle class="seg" r="15.9" cx="21" cy="21" fill="none" stroke="var(--ic1)" stroke-width="6" stroke-dasharray="60 40" stroke-dashoffset="25"/>
+<circle class="seg" r="15.9" cx="21" cy="21" fill="none" stroke="var(--ic2)" stroke-width="6" stroke-dasharray="25 75" stroke-dashoffset="65"/>
+<circle class="seg" r="15.9" cx="21" cy="21" fill="none" stroke="var(--ic4)" stroke-width="6" stroke-dasharray="15 85" stroke-dashoffset="40"/>
+<text x="21" y="20" text-anchor="middle" font-size="4" fill="#6b7480">Total</text><text x="21" y="26" text-anchor="middle" font-size="5.4" font-weight="700" fill="#1c2433">S/ 1,248</text></svg></div>
+<div class="cj-l"><div class="row"><span><i style="background:var(--ic1)"></i>Yape</span><b>S/ 749.10</b></div><div class="row"><span><i style="background:var(--ic2)"></i>Efectivo</span><b>S/ 312.13</b></div><div class="row"><span><i style="background:var(--ic4)"></i>Plin</span><b>S/ 187.27</b></div>
+<div class="row tot"><span>Apertura → cierre</span><b class="c-ok">Sin diferencia</b></div></div></div></div></div>
 </div></section>
 
-<style>
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
-.steps div{border-top:3px solid var(--acc);padding-top:18px}
-.steps small{color:var(--acc2);font-weight:700;font-size:14px}
-.steps h3{font-size:21px;margin:6px 0}.steps p{margin:0;color:var(--mute)}
-</style>
-<section class="band" id="pasos"><div class="wrap">
-<h2>Empieza en 3 pasos</h2>
-<p class="lead">Sin instalar nada: te dejo el sistema listo con tus productos.</p>
-<div class="steps" id="steps"></div>
+<section id="modulos"><div class="wrap center">
+ <h2 class="hand rv">Todo lo que tu negocio <span class="mk"><svg class="mk-u" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 45 4, 120 3, 197 7" stroke="var(--m1)" stroke-width="7" fill="none" stroke-linecap="round"/></svg><span class="mk-t">necesita</span></span></h2>
+ <p class="sub rv">Un solo sistema, con los módulos que ya usan negocios reales en el día a día.</p>
+ <div class="mods"><article class="mod"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(4 4)" fill="var(--ic1)" stroke="none"><path d="M10 22 L30 12 L50 22 V44 L30 54 L10 44 Z"/></g><g fill="none" stroke="#1c2433" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20 L30 10 L50 20 V42 L30 52 L10 42 Z"/><path d="M10 20 L30 30 L50 20 M30 30 V52"/><path d="M20 15 L40 25"/></g></svg><h3>Inventario y vida útil</h3><p>Stock por producto, lotes, fechas de vencimiento y alertas de stock mínimo.</p></article><article class="mod"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(4 4)" fill="var(--ic2)" stroke="none"><path d="M14 18 H52 L46 38 H20 Z"/></g><g fill="none" stroke="#1c2433" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10 H13 L20 38 H46 L52 18 H15"/><circle cx="23" cy="47" r="4"/><circle cx="43" cy="47" r="4"/></g></svg><h3>Cesta de ventas</h3><p>Vende con pistola lectora o la cámara del celular. Descuenta stock por lote.</p></article><article class="mod"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(4 4)" fill="var(--ic4)" stroke="none"><rect x="8" y="18" width="46" height="28" rx="5"/></g><g fill="none" stroke="#1c2433" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="16" width="46" height="28" rx="5"/><circle cx="29" cy="30" r="7"/><path d="M12 22 h4 M42 38 h4"/></g></svg><h3>Caja y arqueo</h3><p>Efectivo, Yape, Plin, tarjeta, transferencia y crédito, con cierre del día.</p></article><article class="mod"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(4 4)" fill="var(--ic3)" stroke="none"><path d="M16 10 H40 L50 20 V54 H16 Z"/></g><g fill="none" stroke="#1c2433" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8 H38 L48 18 V52 H14 Z"/><path d="M38 8 V18 H48"/><path d="M21 28 H40 M21 35 H40 M21 42 H32"/></g></svg><h3>Notas de venta</h3><p>Incluidas. Boletas y facturas requieren tu cuenta asociada a SUNAT.</p></article><article class="mod"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(4 4)" fill="var(--ic1)" stroke="none"><rect x="18" y="8" width="28" height="48" rx="6"/></g><g fill="none" stroke="#1c2433" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="6" width="28" height="48" rx="6"/><path d="M24 20 V34 M28 20 V34 M33 20 V34 M37 20 V34"/><path d="M27 47 H33"/></g></svg><h3>Conteos con el celular</h3><p>Tu equipo cuenta escaneando códigos desde una app en el celular, con reconteo.</p></article><article class="mod"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(4 4)" fill="var(--ic2)" stroke="none"><circle cx="26" cy="22" r="9"/><path d="M10 50 C 12 36, 40 36, 42 50 Z"/></g><g fill="none" stroke="#1c2433" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="20" r="8"/><path d="M8 48 C 10 34, 38 34, 40 48"/><circle cx="42" cy="22" r="6"/><path d="M44 34 C 50 35, 54 40, 55 46"/></g></svg><h3>Usuarios y roles</h3><p>Cada persona entra con su clave y solo ve lo que le corresponde.</p></article><article class="mod"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(4 4)" fill="var(--ic4)" stroke="none"><rect x="10" y="10" width="44" height="44" rx="6"/></g><g fill="none" stroke="#1c2433" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="44" height="44" rx="6"/><path d="M8 22 H52 M8 36 H52 M24 8 V52"/><path d="M34 26 L44 34 M44 26 L34 34"/></g></svg><h3>Importa y exporta Excel</h3><p>Carga tus productos desde cualquier Excel y descarga tus reportes.</p></article><article class="mod"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(4 4)" fill="var(--ic3)" stroke="none"><path d="M32 8 L52 16 V30 C52 44 42 52 32 56 C 22 52 12 44 12 30 V16 Z"/></g><g fill="none" stroke="#1c2433" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M30 6 L50 14 V28 C50 42 40 50 30 54 C 20 50 10 42 10 28 V14 Z"/><path d="M21 30 L28 37 L40 24"/></g></svg><h3>Respaldo diario</h3><p>Una copia de tus datos cada día, para que nunca pierdas tu información.</p></article></div>
 </div></section>
 
-<style>
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:stretch}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px}
-.plan.star{border:2px solid var(--acc)}
-.plan .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.plan h3{font-size:22px}
-.badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--acc);color:#111827}
-.badge.blue{background:none;border:1px solid #38bdf8;color:#7dd3fc}
-.price{font:700 36px 'Space Grotesk',sans-serif;color:var(--hi)}.price span{font:500 15px Inter,sans-serif;color:var(--mute)}
-.plus{background:#1f2937;border-radius:10px;padding:10px 12px;font-size:14px}
-.plan ul{margin:0;padding-left:20px;color:#cbd5e1;display:flex;flex-direction:column;gap:6px}
-.plan .btn{margin-top:auto}
-</style>
-<section id="planes"><div class="wrap">
-<h2>Planes</h2>
-<p class="lead">Sin contratos largos. Elige el plan que va con tu negocio.</p>
-<div class="plans" id="plans"></div>
+<section id="pasos"><div class="wrap">
+ <h2 class="hand rv">Empieza en <span class="mk"><svg class="mk-u" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 45 4, 120 3, 197 7" stroke="var(--m3)" stroke-width="7" fill="none" stroke-linecap="round"/></svg><span class="mk-t">3 pasos</span></span></h2>
+ <p class="sub rv" style="margin-left:0"><strong style="color:var(--ink)">Sin instalar nada:</strong> te dejo el sistema listo con tus productos.</p>
+ <div class="panel rv">
+  <div class="step"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(4 4)" fill="var(--ic1)" stroke="none"><path d="M10 12 H52 V40 H28 L16 50 V40 H10 Z"/></g><g fill="none" stroke="#1c2433" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10 H50 V38 H26 L14 48 V38 H8 Z"/><path d="M18 22 H40 M18 29 H32"/></g></svg><div class="num">Paso 1</div><h3>Te muestro la demo</h3><p>Escríbeme por WhatsApp y te enseño el sistema funcionando con productos de ejemplo.</p></div>
+  <svg class="dash" viewBox="0 0 130 40" aria-hidden="true"><g stroke="var(--pri-d)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30 C 40 18, 80 14, 112 18" stroke-dasharray="14 14"/><path d="M98 6 L116 18 L100 30"/></g></svg>
+  <div class="step"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(4 4)" fill="var(--ic2)" stroke="none"><rect x="10" y="10" width="44" height="44" rx="6"/></g><g fill="none" stroke="#1c2433" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="44" height="44" rx="6"/><path d="M8 22 H52 M8 36 H52 M24 8 V52"/><path d="M34 26 L44 34 M44 26 L34 34"/></g></svg><div class="num">Paso 2</div><h3>Cargamos tus productos</h3><p>Subimos tu lista desde cualquier Excel: códigos, precios, stock y fechas de vencimiento.</p></div>
+  <svg class="dash" viewBox="0 0 130 40" aria-hidden="true"><g stroke="var(--pri-d)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30 C 40 18, 80 14, 112 18" stroke-dasharray="14 14"/><path d="M98 6 L116 18 L100 30"/></g></svg>
+  <div class="step"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(4 4)" fill="var(--ic3)" stroke="none"><path d="M14 18 H52 L46 38 H20 Z"/></g><g fill="none" stroke="#1c2433" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10 H13 L20 38 H46 L52 18 H15"/><circle cx="23" cy="47" r="4"/><circle cx="43" cy="47" r="4"/></g></svg><div class="num">Paso 3</div><h3>Vendes y controlas</h3><p>Tú y tu equipo entran con su usuario y clave, cada uno con su rol y permisos.</p></div>
+ </div>
 </div></section>
 
-<style>
-.faq{max-width:860px}
-details{border-bottom:1px solid var(--line);padding:6px 0}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:52px;font:600 18px 'Space Grotesk',sans-serif;color:var(--hi)}
-summary::-webkit-details-marker{display:none}
-summary::after{content:'+';color:var(--acc2);font-size:24px;flex:none}
-details[open] summary::after{content:'–'}
-details p{margin:0 0 14px;color:var(--mute)}
-</style>
-<section class="band" id="preguntas"><div class="wrap faq">
-<h2 style="margin-bottom:24px">Preguntas frecuentes</h2>
-<div id="faq"></div>
+<section id="planes" style="background:linear-gradient(#fff,var(--gray) 40%,#fff)"><div class="wrap center">
+ <h2 class="hand rv"><span class="mk"><svg class="mk-u" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 45 4, 120 3, 197 7" stroke="var(--m2)" stroke-width="7" fill="none" stroke-linecap="round"/></svg><span class="mk-t">Planes</span></span></h2>
+ <p class="sub rv">Sin contratos largos. Elige el plan que va con tu negocio.</p>
+ <div class="plans" style="text-align:left">
+  <div class="plan rv"><h3>Emprendedor</h3><div class="price">S/ 300 <small>/mes</small></div>
+   <ul><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" stroke="var(--m2d)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Inventario y vida útil</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" stroke="var(--m2d)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Cesta de venta con nota de venta</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" stroke="var(--m2d)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Caja y arqueo</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" stroke="var(--m2d)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>2 usuarios</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" stroke="var(--m2d)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Diseño único para tu negocio</li></ul>
+   <a class="btn btn-g" href="https://wa.me/51922705705" target="_blank" rel="noopener">Consultar</a></div>
+  <div class="plan top rv"><div class="plan-note">El más pedido <svg class="curl" viewBox="0 0 90 70" aria-hidden="true"><g stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M84 8 C 60 4, 40 18, 48 34 C 54 46, 30 54, 12 56"/><path d="M22 46 L10 57 L25 64"/></g></svg></div><h3>Negocio</h3><span class="tg">El más pedido</span><div class="price">S/ 600 <small>por 2 meses</small></div>
+   <div class="plus-l">+ S/ 120: página diseñada a tu gusto y capacitación constante a tu personal</div>
+   <ul><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" stroke="var(--m2d)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Todo lo de Emprendedor</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" stroke="var(--m2d)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Notas de venta incluidas</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" stroke="var(--m2d)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>App de celular para conteos con escáner</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" stroke="var(--m2d)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>5 usuarios con su rol y permisos</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" stroke="var(--m2d)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Respaldo diario</li></ul>
+   <a class="btn btn-p" href="https://wa.me/51922705705" target="_blank" rel="noopener">Quiero este plan</a></div>
+  <div class="plan rv"><h3>A medida</h3><span class="tg">Hecho para tu rubro</span><div class="price">Cotización</div>
+   <div class="plus-l">Plus: tu sistema con tu logo, tus colores y el nombre de tu empresa</div>
+   <ul><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" stroke="var(--m2d)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Módulos para tu rubro: restobar, postrería, logística o almacén</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" stroke="var(--m2d)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Reportes y paneles a tu medida</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" stroke="var(--m2d)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Conexión con tu app de celular y avisos por WhatsApp</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" stroke="var(--m2d)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Usuarios según el tamaño de tu equipo</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" stroke="var(--m2d)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Capacitación a tu equipo</li></ul>
+   <a class="btn btn-g" href="https://wa.me/51922705705" target="_blank" rel="noopener">Conversemos</a></div>
+ </div>
 </div></section>
 
-<style>
-.final{background:var(--acc);border-radius:24px;padding:44px 32px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
-.final h2{color:#111827;font-size:clamp(28px,3.4vw,40px)}
-.final p{margin:0;color:#1f2937;font-size:18px}
-.final .btn{background:#111827;color:var(--acc2);font-size:18px}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-block:28px}
-</style>
-<section><div class="wrap">
-<div class="final">
-<div style="flex:1 1 380px"><h2>Ordena tu negocio desde esta semana.</h2><p>Pide tu demo gratis y te ayudo a cargar tus productos.</p></div>
-<a class="btn" href="https://wa.me/51922705705">WhatsApp 922 705 705</a>
-</div>
+<section id="preguntas"><div class="wrap">
+ <h2 class="hand center rv">Preguntas <span class="mk"><svg class="mk-u" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 45 4, 120 3, 197 7" stroke="var(--m1)" stroke-width="7" fill="none" stroke-linecap="round"/></svg><span class="mk-t">frecuentes</span></span></h2>
+ <div class="faq"><details open><summary>¿Necesito instalar algo?<span class="pm" aria-hidden="true"></span></summary><p>No. Funciona desde el navegador de tu PC o celular con un enlace y tu usuario.</p></details><details><summary>¿Puedo emitir boletas y facturas válidas?<span class="pm" aria-hidden="true"></span></summary><p>Sí, si tienes RUC y una cuenta en Nubefact. Mientras tanto el sistema emite notas de venta.</p></details><details><summary>¿Mis datos están seguros?<span class="pm" aria-hidden="true"></span></summary><p>Cada usuario tiene su clave, hay bloqueo tras varios intentos fallidos y respaldo diario.</p></details><details><summary>¿Puedo usar mi lista de productos actual?<span class="pm" aria-hidden="true"></span></summary><p>Sí. La cargamos desde tu Excel con códigos de barras, precios y stock.</p></details><details><summary>¿Sirve para mi rubro?<span class="pm" aria-hidden="true"></span></summary><p>Bodegas, minimarkets, ferreterías y distribuidoras. Si tienes otro rubro, lo adaptamos.</p></details></div>
 </div></section>
+
+<section class="final"><div class="wrap">
+ <svg class="spark" viewBox="0 0 120 90" aria-hidden="true"><g stroke="var(--m3)" stroke-width="7" stroke-linecap="round" fill="none"><path d="M58 10 L66 36"/><path d="M98 18 L84 40"/><path d="M14 74 L44 70"/><path d="M22 30 L46 52"/></g></svg>
+ <h2 class="hand rv">Ordena tu negocio<br><span class="mk"><svg class="mk-h" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 22 C 50 16, 140 14, 196 19 L 195 34 C 130 30, 60 33, 6 36 Z" fill="var(--m1)"/></svg><span class="mk-t">desde esta semana.</span></span></h2>
+ <p>Pide tu demo gratis y te ayudo a cargar tus productos.</p>
+ <a class="btn btn-p btn-lg" href="https://wa.me/51922705705" target="_blank" rel="noopener">WhatsApp 922 705 705</a>
+ <small>Sin instalar programas · Funciona en PC y celular</small>
+</div></section>
+</main>
 
 <footer><div class="wrap">
-<span>Business Software : Randhu Ruiz</span>
-<span>WhatsApp <a href="https://wa.me/51922705705">922 705 705</a> · Instagram <a href="https://www.instagram.com/">Randhu Ruiz</a></span>
+ <div class="ft">
+  <div><a class="brand" href="#inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="var(--tile)"/><path d="M11 13 H24 a6 6 0 0 1 0 12 H15 M11 13 V29 M19 25 L28 31" stroke="var(--tile-ink)" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Business Software</span></a><p style="max-width:340px;margin:14px 0 0">Sistema de inventario, ventas y caja para bodegas, minimarkets, ferreterías y distribuidoras.</p></div>
+  <div><h4>Secciones</h4><nav><a href="#video">Video</a><a href="#modulos">Módulos</a><a href="#pasos">Cómo funciona</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a></nav></div>
+  <div><h4>Contacto</h4><nav><a href="https://wa.me/51922705705" target="_blank" rel="noopener">WhatsApp 922 705 705</a><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram · Randhu Ruiz</a></nav></div>
+ </div>
+ <div class="sign">Business Software : Randhu Ruiz</div>
 </div></footer>
-
+<a class="wa-fab" href="https://wa.me/51922705705" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.4 2.4 3.6 5.8 5.1c2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.3z"/></svg></a>
 <script>
-{
-const $=id=>document.getElementById(id);
-const ok='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>';
-$('checks').innerHTML=['Sin instalar programas','Funciona en PC y celular','Respaldo diario de tus datos'].map(t=>'<span>'+ok+t+'</span>').join('');
-$('bars').innerHTML=[40,55,48,72,63,90,58].map((h,i)=>'<i style="height:'+h+'%'+(i==5?';background:var(--acc)':'')+'"></i>').join('');
-$('pains').innerHTML=[
-['¿No sabes cuánto stock tienes?','Cada entrada y cada venta mueve el stock al instante, con historial de quién hizo qué.'],
-['¿Se te vencen productos?','Controla lotes y fechas. El sistema te avisa lo que vence primero para venderlo antes.'],
-['¿La caja no cuadra?','Apertura, ventas por Yape, Plin, efectivo o tarjeta y arqueo al cierre del día.']
-].map(p=>'<div><h3>'+p[0]+'</h3><p>'+p[1]+'</p></div>').join('');
-const ic={
-box:'<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',
-cart:'<path d="M3 3h2l2.4 12.2a2 2 0 002 1.6h8.8a2 2 0 002-1.6L22 7H6"/><circle cx="10" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/>',
-cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
-doc:'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/>',
-scan:'<path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3M8 8v8M11 8v8M14 8v8M17 8v8"/>',
-users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.6 3-6 7-6s7 2.4 7 6"/><path d="M16 4.5a3.5 3.5 0 010 7M22 20c0-2.8-1.8-5-4.5-5.7"/>',
-xls:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
-cloud:'<path d="M7 18a5 5 0 01-.6-10A6 6 0 0118 9a4.5 4.5 0 01-1 9z"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/>'
-};
-$('mods').innerHTML=[
-['box','Inventario y vida útil','Stock por producto, lotes, fechas de vencimiento y alertas de stock mínimo.'],
-['cart','Cesta de ventas','Vende con pistola lectora o la cámara del celular. Descuenta stock por lote.'],
-['cash','Caja y arqueo','Efectivo, Yape, Plin, tarjeta, transferencia y crédito, con cierre del día.'],
-['doc','Boletas y facturas','Nota de venta incluida. Facturación electrónica SUNAT conectando tu cuenta Nubefact.'],
-['scan','Conteos con el celular','Tu equipo cuenta escaneando códigos desde una app en el celular, con reconteo.'],
-['users','Usuarios y roles','Cada persona entra con su clave y solo ve lo que le corresponde.'],
-['xls','Importa y exporta Excel','Carga tus productos desde cualquier Excel y descarga tus reportes.'],
-['cloud','Respaldo diario','Una copia de tus datos cada día, para que nunca pierdas tu información.']
-].map(m=>'<div class="mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic[m[0]]+'</svg><h3>'+m[1]+'</h3><p>'+m[2]+'</p></div>').join('');
-$('steps').innerHTML=[
-['Paso 1','Te muestro la demo','Escríbeme por WhatsApp y te enseño el sistema funcionando con productos de ejemplo.'],
-['Paso 2','Cargamos tus productos','Subimos tu lista desde cualquier Excel: códigos, precios, stock y fechas de vencimiento.'],
-['Paso 3','Vendes y controlas','Tú y tu equipo entran con su usuario y clave, cada uno con su rol y permisos.']
-].map(s=>'<div><small>'+s[0]+'</small><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div>').join('');
-const li=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
-$('plans').innerHTML=[
-'<div class="plan"><div class="hd"><h3>Emprendedor</h3></div><div class="price">S/ 300 <span>/mes</span></div>'+li(['Inventario y vida útil','Cesta de venta con nota de venta','Caja y arqueo','2 usuarios'])+'<a class="btn sec" href="https://wa.me/51922705705">Consultar</a></div>',
-'<div class="plan star"><div class="hd"><h3>Negocio</h3><span class="badge">El más pedido</span></div><div class="price">S/ 600 <span>por 2 meses</span></div><div class="plus" style="color:#fde68a">+ S/ 120 de capacitación constante a tu personal</div>'+li(['Todo lo de Emprendedor','Boletas y facturas electrónicas (con tu cuenta Nubefact)','App de celular para conteos con escáner','5 usuarios con su rol y permisos','Respaldo diario'])+'<a class="btn pri" href="https://wa.me/51922705705">Quiero este plan</a></div>',
-'<div class="plan"><div class="hd"><h3>A medida</h3><span class="badge blue">Hecho para tu rubro</span></div><div class="price">Cotización</div><div class="plus" style="color:#bae6fd">Plus: tu sistema con tu logo, tus colores y el nombre de tu empresa</div>'+li(['Módulos para tu rubro: restobar, postrería, logística o almacén','Reportes y paneles a tu medida','Conexión con tu app de celular y avisos por WhatsApp','Usuarios según el tamaño de tu equipo','Capacitación a tu equipo'])+'<a class="btn sec" href="https://wa.me/51922705705">Conversemos</a></div>'
-].join('');
-$('faq').innerHTML=[
-['¿Necesito instalar algo?','No. Funciona desde el navegador de tu PC o celular con un enlace y tu usuario.'],
-['¿Puedo emitir boletas y facturas válidas?','Sí, si tienes RUC y una cuenta en Nubefact. Mientras tanto el sistema emite notas de venta.'],
-['¿Mis datos están seguros?','Cada usuario tiene su clave, hay bloqueo tras varios intentos fallidos y respaldo diario.'],
-['¿Puedo usar mi lista de productos actual?','Sí. La cargamos desde tu Excel con códigos de barras, precios y stock.'],
-['¿Sirve para mi rubro?','Bodegas, minimarkets, ferreterías y distribuidoras. Si tienes otro rubro, lo adaptamos.']
-].map((f,i)=>'<details'+(i?'':' open')+'><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('');
-const v=$('demo');
-if(v&&!matchMedia('(prefers-reduced-motion: reduce)').matches){new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{});o.disconnect()}})},{threshold:.4}).observe(v)}
-}
+(function(){
+ var h=document.querySelector('header');addEventListener('scroll',function(){h.classList.toggle('sc',scrollY>8)},{passive:true});
+ var b=document.querySelector('.play'),w=document.querySelector('.vid-wrap'),v=w.querySelector('video');
+ b.addEventListener('click',function(){w.classList.add('on');b.style.display='none';v.play().catch(function(){})});
+ var els=document.querySelectorAll('.rv');
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});els.forEach(function(e){io.observe(e)})}
+ else els.forEach(function(e){e.classList.add('in')});
+})();
 </script>
 </body>
 </html>
